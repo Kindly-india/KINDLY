@@ -15,7 +15,6 @@ import { PostsModule } from './posts/posts.module';
 import { PaymentsModule } from './payments/payments.module';
 import { AuditModule } from './audit/audit.module';
 import { AdminModule } from './admin/admin.module';
-import { RemindersModule } from './reminders/reminders.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { UserThrottlerGuard } from './common/user-throttler.guard';
 import { APP_GUARD } from '@nestjs/core/constants';
@@ -42,7 +41,6 @@ import { AppService } from './app.service';
     PaymentsModule,
     AuditModule,
     AdminModule,
-    RemindersModule,
     // Global catch-all limit. Keyed per-USER for authenticated requests (see
     // UserThrottlerGuard), so 100/min is generous headroom for normal SPA usage
     // (a page fires several API calls) while still stopping runaway loops. The

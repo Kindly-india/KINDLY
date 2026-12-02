@@ -1,61 +1,56 @@
-import Link from "next/link"
+"use client"
+
+import { Heart, Sparkles } from "lucide-react"
 import Image from "next/image"
-import { ctaPrimary, ctaSecondary } from "@/components/marketing/primitives"
+import { AuthCard } from "@/components/auth-card"
+import { Card } from "@/components/ui/card"
 
 export function HeroSection() {
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-x-hidden bg-background px-6 pb-40 pt-24 dark:bg-black max-sm:justify-start sm:pb-28 sm:pt-28 md:px-8 md:pb-36 md:pt-32"
-    >
+    <section id="hero" className="min-h-screen bg-background dark:bg-black md:bg-gradient-to-b md:from-orange-50 dark:md:from-black md:via-white dark:md:via-black md:to-green-50 dark:md:to-black flex flex-col items-center justify-center px-4 md:px-6 py-12 md:py-20 relative overflow-x-hidden overflow-y-hidden">
+
+      {/* Ambient glow — white fade-to-transparent instead of indigo.
+          This is `absolute` with no z-index, which per CSS stacking rules
+          paints ABOVE plain static (non-positioned) siblings — that's why
+          the logo/heading below are wrapped in a `relative` container: it
+          promotes them to the same positioned layer, and later DOM order
+          wins, so they paint on top of the glow instead of the glow washing
+          them out. (A negative z-index would fix that too, but it would
+          also sink the glow below the section's own opaque background,
+          hiding it entirely — don't do that.) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[720px] max-w-[200vw] -translate-x-1/2 bg-gradient-to-b from-white/70 to-transparent blur-3xl dark:from-white/20"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-8%] bottom-[8%] h-[340px] w-[420px] rounded-full bg-[#e85d3b]/10 blur-3xl dark:bg-[#e85d3b]/25"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[18%] left-[-10%] h-[300px] w-[380px] rounded-full bg-[#0066cc]/10 blur-3xl dark:bg-[#0066cc]/20"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[380px] max-w-[200vw] bg-gradient-to-b from-white/70 dark:from-white/25 to-transparent blur-3xl pointer-events-none"
       />
 
-      <div className="relative flex w-full max-w-4xl flex-col items-center text-center">
-        <Image
-          src="/logoblack.png"
-          alt="Kindly"
-          width={80}
-          height={80}
-          priority
-          className="hero-rise mb-12 h-14 w-14 dark:invert md:mb-16 md:h-16 md:w-16"
-        />
+      {/* Hide floating icons on mobile for a cleaner form experience */}
+      <div className="hidden md:flex absolute top-28 left-20 w-14 h-14 rounded-2xl bg-card shadow-lg items-center justify-center z-10">
+        <Heart className="w-7 h-7 text-red-400" />
+      </div>
+      <div className="hidden md:flex absolute top-40 right-24 w-14 h-14 rounded-2xl bg-card shadow-lg items-center justify-center z-10">
+        <Sparkles className="w-7 h-7 text-amber-500" />
+      </div>
 
-        <h1 className="hero-rise text-[clamp(2rem,8.4vw,5.25rem)] leading-[1.02] tracking-[-0.045em] text-foreground dark:text-white" style={{ animationDelay: "80ms" }}>
-          <span className="block whitespace-nowrap">Make a difference.</span>
-          <span className="block whitespace-nowrap text-[#e85d3b]">Start today.</span>
+      <div className="relative flex flex-col items-center">
+        <div className="mb-6 md:mb-8 animate-in fade-in zoom-in duration-500">
+          <Image src="/logoblack.png" alt="Kindly Icon" width={80} height={80} className="w-16 h-16 md:w-20 md:h-20 dark:invert" priority />
+        </div>
+
+        <h1 className="text-[40px] md:text-6xl font-bold text-foreground dark:text-white tracking-tight text-center leading-[1.1]">
+          Make a difference.
+          <br />
+          <span className="text-red-400">Start today.</span>
         </h1>
 
-        {/* On a phone the actions sit in the thumb zone. From sm up they stay in the flow. */}
-        <div
-          className="hero-rise mt-12 flex w-full flex-col items-center gap-4 sm:mt-16 max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-30 max-sm:mt-0 max-sm:border-t max-sm:border-border max-sm:bg-background/90 max-sm:px-4 max-sm:pt-3 max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:backdrop-blur-xl dark:max-sm:bg-black/80"
-          style={{ animationDelay: "180ms" }}
-        >
-          <div className="flex w-full max-w-xs flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-            <Link href="/events" className={ctaPrimary}>
-              Browse events
-            </Link>
-            <Link href="/signup" className={ctaSecondary}>
-              Sign up
-            </Link>
-          </div>
-          <Link
-            href="/org-signup"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-          >
-            New organisation? Apply here
-          </Link>
-        </div>
+        <p className="text-base md:text-xl text-muted-foreground dark:text-neutral-400 text-center mt-4 md:mt-6 mb-10 md:mb-12 max-w-sm md:max-w-2xl font-medium">
+          Join a growing community making a real impact.
+        </p>
+      </div>
+
+      <div className="w-full max-w-lg md:max-w-xl relative">
+        <Card className="relative md:rounded-3xl p-6 md:p-10 shadow-sm md:shadow-xl">
+          <AuthCard />
+        </Card>
       </div>
     </section>
   )

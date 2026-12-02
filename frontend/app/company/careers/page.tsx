@@ -1,18 +1,22 @@
-import { MarketingShell } from "@/components/marketing/shell"
+"use client"
+
+import { ArrowLeft } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function CareersPage() {
+  const router = useRouter()
   const jobs = [
     { 
       title: "Culture & Social Media Lead", 
       type: "Part-time / Equity", 
       location: "Nashik / Remote",
-      description: "Own the KINDLY aesthetic on Instagram and TikTok. Show volunteering as something warm and worth being part of — real people, real days, not a chore."
+      description: "Own the KINDLY aesthetic on Instagram and TikTok. Make volunteering look like a high-status, exclusive movement, not a chore."
     },
     { 
       title: "Head of NGO Partnerships", 
       type: "Full-time", 
       location: "Nashik",
-      description: "Sit with foundation directors and local groups to bring meaningful, high-impact events onto the platform — open to every organisation we review."
+      description: "Sit with foundation directors and local government officials to bring exclusive, high-impact events onto the platform."
     },
     { 
       title: "Videographer & Content Creator", 
@@ -29,9 +33,15 @@ export default function CareersPage() {
   ]
 
   return (
-    <MarketingShell>
-    <div className="bg-background min-h-screen pt-12 pb-20 px-6">
+    <div className="bg-background min-h-screen pt-32 pb-20 px-6">
       <div className="max-w-4xl mx-auto">
+        <div className="mb-8">
+          <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </button>
+        </div>
+
         {/* Header Section */}
         <div className="mb-20">
           <h1 className="text-5xl font-bold text-foreground mb-6">Join the team.</h1>
@@ -70,6 +80,5 @@ export default function CareersPage() {
 
       </div>
     </div>
-    </MarketingShell>
   )
 }

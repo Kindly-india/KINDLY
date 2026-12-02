@@ -1,4 +1,9 @@
-import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  InternalServerErrorException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { AppService } from './app.service';
 import { SupabaseService } from './supabase/supabase.service';
 
@@ -36,5 +41,13 @@ export class AppController {
     };
     if (!dbOk) throw new ServiceUnavailableException(payload);
     return payload;
+  }
+
+  // TEMP: remove after confirming Sentry is working
+  @Get('sentry-test')
+  sentryTest(): never {
+    throw new InternalServerErrorException(
+      'Sentry test error — delete this route after confirming',
+    );
   }
 }

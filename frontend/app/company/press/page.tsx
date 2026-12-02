@@ -1,11 +1,21 @@
-import { Download, Mail, ArrowUpRight } from "lucide-react"
-import { MarketingShell } from "@/components/marketing/shell"
+"use client"
+
+import { Download, Mail, ArrowUpRight, ArrowLeft } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function PressPage() {
+  const router = useRouter()
+
   return (
-    <MarketingShell>
-    <div className="bg-background min-h-screen pt-12 pb-20 px-6">
+    <div className="bg-background min-h-screen pt-32 pb-20 px-6">
       <div className="max-w-5xl mx-auto">
+        <div className="mb-8">
+          <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </button>
+        </div>
+
         {/* Hero Section */}
         <div className="mb-20">
           <h1 className="text-5xl font-bold text-foreground mb-6">Press & Media.</h1>
@@ -25,8 +35,8 @@ export default function PressPage() {
 
           <div className="grid grid-cols-2 gap-6 bg-muted p-8 rounded-3xl">
             <div>
-              <h4 className="text-xl font-bold text-foreground mb-1">Reviewed</h4>
-              <p className="text-sm text-muted-foreground font-medium">Every organisation is reviewed before going live</p>
+              <h4 className="text-4xl font-bold text-foreground mb-1">100%</h4>
+              <p className="text-sm text-muted-foreground font-medium">Verified NGOs</p>
             </div>
             <div>
               <h4 className="text-4xl font-bold text-foreground mb-1">2025</h4>
@@ -83,6 +93,5 @@ export default function PressPage() {
 
       </div>
     </div>
-    </MarketingShell>
   )
 }

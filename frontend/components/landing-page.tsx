@@ -1,6 +1,6 @@
 "use client"
 
-import { MarketingHeader } from "@/components/marketing/header"
+import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
 import { AboutSection } from "@/components/about-section"
 import { ImpactSection } from "@/components/impact-section"
@@ -8,14 +8,13 @@ import { HowItWorksSection } from "@/components/how-it-works-section"
 import { TestimonialsSection } from "@/components/testimonials-section"
 import { EventsSection } from "@/components/events-section"
 import { ContactSection } from "@/components/contact-section"
-import type { ImpactStats } from "@/lib/impact-stats"
 
-export function LandingPage({ stats }: { stats: ImpactStats }) {
+export function LandingPage() {
   return (
     <main className="min-h-screen bg-background dark:bg-black">
-      <MarketingHeader />
+      <Navigation />
       <HeroSection />
-      <ImpactSection stats={stats} />
+      <ImpactSection />
       <AboutSection />
       <HowItWorksSection />
       <EventsSection />

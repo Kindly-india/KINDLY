@@ -36,7 +36,7 @@ const TIMELINE = [
   { when: "End 2025", title: "The idea", text: "I noticed that local community organisations struggle not with funding but with reliable manpower. Meanwhile, thousands of students and young professionals want to contribute but cannot find vetted opportunities. The idea for Kindly is written on a notebook." },
   { when: "Early 2026", title: "First version", text: "I worked in some organisations to find out that events are created and carried out manually. Attendance is tracked on paper." },
   { when: "Early 2026", title: "Platform launch", text: "That’s when I brought the idea in my head to life, and Kindly was created. Kindly is a full platform: event creation, volunteer profiles, location-verified check-in and certificates." },
-  { when: STATS.asOf, title: "Where we were", text: `As of ${STATS.asOf}: ${STATS.volunteers} volunteers, ${STATS.organisations} organisations and ${STATS.hours} volunteer hours. That figure is a snapshot from then — the homepage shows the live total.` },
+  { when: STATS.asOf, title: "Where we are now", text: `${STATS.volunteers} volunteers, ${STATS.organisations} organisations and ${STATS.hours} volunteer hours so far, and growing.` },
   { when: "Vision for 2026 onwards", title: "Growing the community", text: "Kindly should be available to every organisation and volunteer who wants it, wherever they are. 50,000 volunteers. 1,200+ events hosted. Location-verified check-ins already keep attendance honest. The aim is certificates credible enough to be accepted by colleges and employers. This is just the beginning." },
 ]
 

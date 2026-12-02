@@ -1,11 +1,5 @@
-import type { Metadata } from "next"
-import { AuthPage } from "@/components/auth-page"
+import { LandingPage as LandingPageComponent } from "@/components/landing-page"
 
-export const metadata: Metadata = {
-  title: "Sign up",
-  description: "Create a KINDLY account and find a volunteer event near you.",
-}
-
-export default function Signup() {
-  return <AuthPage />
+export default function LandingPage() {
+  return <LandingPageComponent/>
 }

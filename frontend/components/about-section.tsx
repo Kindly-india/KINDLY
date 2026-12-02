@@ -1,6 +1,6 @@
 "use client"
 
-import { Heart, Users, MapPin, Sparkles } from "lucide-react"
+import { Heart, Users, Globe, Sparkles } from "lucide-react"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
 
 export function AboutSection() {
@@ -56,16 +56,16 @@ export function AboutSection() {
             </div>
             <h3 className="text-[16px] md:text-[21px] font-semibold text-foreground dark:text-white mb-1.5 md:mb-2">Community Driven</h3>
             <p className="text-[13px] md:text-[15px] text-muted-foreground dark:text-neutral-400 leading-relaxed px-1">
-              A few hundred people, showing up together.
+              Join thousands building a better tomorrow.
             </p>
           </div>
 
           <div className="text-center">
             <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-[#10b981] to-[#059669] flex items-center justify-center mx-auto mb-3 md:mb-5 shadow-lg shadow-[#10b981]/20">
-              <MapPin className="w-6 h-6 md:w-7 md:h-7 text-white" />
+              <Globe className="w-6 h-6 md:w-7 md:h-7 text-white" />
             </div>
-            <h3 className="text-[16px] md:text-[21px] font-semibold text-foreground dark:text-white mb-1.5 md:mb-2">Across India</h3>
-            <p className="text-[13px] md:text-[15px] text-muted-foreground dark:text-neutral-400 leading-relaxed px-1">Find events in cities across India.</p>
+            <h3 className="text-[16px] md:text-[21px] font-semibold text-foreground dark:text-white mb-1.5 md:mb-2">Global Reach</h3>
+            <p className="text-[13px] md:text-[15px] text-muted-foreground dark:text-neutral-400 leading-relaxed px-1">Find opportunities near or far.</p>
           </div>
 
           <div className="text-center">

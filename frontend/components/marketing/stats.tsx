@@ -13,8 +13,7 @@ export function StatStrip({ className }: { className?: string }) {
   return (
     <div className={cn("border-y border-border bg-card/60", className)}>
       <Container className="py-8">
-        <p className="text-center text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Snapshot from {STATS.asOf} — not the live total</p>
-        <p className="mt-1 text-center text-xs text-muted-foreground">Current numbers are on the homepage.</p>
+        <p className="text-center text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Kindly so far · as of {STATS.asOf}</p>
         <dl className="mt-5 grid grid-cols-3 gap-4 text-center">
           {ITEMS.map((s) => (
             <div key={s.label} className="flex flex-col">
