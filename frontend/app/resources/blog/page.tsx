@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { supabase } from "@/lib/supabase"
-import { MessageSquare, ThumbsUp, Bug, Lightbulb, Star, Heart, Loader2, CheckCircle2, ArrowLeft } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { MessageSquare, ThumbsUp, Bug, Lightbulb, Star, Heart, Loader2, CheckCircle2 } from "lucide-react"
+import { MarketingShell } from "@/components/marketing/shell"
 
 type FeedbackType = "suggestion" | "bug" | "compliment" | "other"
 
@@ -23,7 +23,6 @@ interface FeedbackEntry {
 }
 
 export default function FeedbackPage() {
-  const router = useRouter()
   const [name, setName] = useState("")
   const [type, setType] = useState<FeedbackType>("suggestion")
   const [message, setMessage] = useState("")
@@ -88,16 +87,11 @@ export default function FeedbackPage() {
   }
 
   return (
+    <MarketingShell>
     <div className="bg-background min-h-screen">
       {/* Header */}
-      <section className="pt-32 pb-16 px-6 bg-gradient-to-b from-violet-50/50 dark:from-violet-50/10 to-white dark:to-background text-center">
+      <section className="pt-16 pb-16 px-6 bg-gradient-to-b from-violet-50/50 dark:from-violet-50/10 to-white dark:to-background text-center">
         <div className="max-w-2xl mx-auto">
-          <div className="flex justify-start mb-6">
-            <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-              <ArrowLeft className="w-4 h-4" />
-              Back
-            </button>
-          </div>
           <div className="w-14 h-14 bg-violet-100 dark:bg-violet-500/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <ThumbsUp className="w-7 h-7 text-violet-600" />
           </div>
@@ -240,5 +234,6 @@ export default function FeedbackPage() {
         </div>
       </div>
     </div>
+    </MarketingShell>
   )
 }

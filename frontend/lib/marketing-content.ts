@@ -1,6 +1,10 @@
 // Single source of truth for facts and navigation shared by the public marketing pages.
 
-/** Real platform figures supplied by the product owner. Update here (and the date) when they change. */
+/**
+ * Dated snapshot for marketing pages (About, For volunteers, For organisations).
+ * These are NOT the live totals — the homepage reads `get_impact_stats`.
+ * Leave the date attached whenever these numbers are shown.
+ */
 export const STATS = {
   volunteers: 232,
   organisations: 14,
@@ -14,6 +18,7 @@ export const NAV_LINKS = [
   { href: "/for-organisations", label: "For organisations" },
   { href: "/for-volunteers", label: "For volunteers" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/events", label: "Events" },
   { href: "/company/about", label: "About" },
 ] as const
 

@@ -412,7 +412,7 @@ const FilterContent = () => (
                     an active-filter dot still shows while collapsed per filter-UX best practice). */}
                 <aside
                     className={cn(
-                        "hidden lg:flex lg:flex-col shrink-0 sticky top-14 h-[calc(100vh-56px)] border-r border-black/5 dark:border-white/5 bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl transition-[width] duration-300 ease-out overflow-hidden",
+                        "hidden lg:flex lg:flex-col shrink-0 sticky top-16 h-[calc(100vh-64px)] border-r border-black/5 dark:border-white/5 bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl transition-[width] duration-300 ease-out overflow-hidden",
                         sidebarCollapsed ? "w-14" : "w-70",
                     )}
                 >
@@ -488,7 +488,7 @@ const FilterContent = () => (
                         </div>
                     </div>
 
-                    <div className="sticky top-12 md:top-14 z-40 bg-white/70 dark:bg-black/60 backdrop-blur-xl border-b border-black/5 dark:border-white/10 shadow-sm">
+                    <div className="sticky top-16 z-40 bg-white/70 dark:bg-black/60 backdrop-blur-xl border-b border-black/5 dark:border-white/10 shadow-sm">
                         <div className="px-3 sm:px-6 py-2 md:py-3">
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                                 {/* Left - Results & Filters */}

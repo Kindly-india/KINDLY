@@ -31,9 +31,9 @@ export function MarketingHeader() {
           <Image src="/logowhite.png" alt="KINDLY" width={1882} height={440} priority className="hidden h-6 w-auto dark:block" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((l) => {
-            const active = pathname === l.href
+            const active = l.href === "/events" ? pathname === "/events" || pathname.startsWith("/events/") : pathname === l.href
             return (
               <Link
                 key={l.href}
@@ -47,7 +47,7 @@ export function MarketingHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <Link href="/login" className="rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40">Log in</Link>
           <Link href="/signup" className={cn(ctaPrimary, "h-10 px-5 text-sm")}>Get started</Link>
         </div>
@@ -58,14 +58,14 @@ export function MarketingHeader() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 lg:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </Container>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
+        <div id="mobile-nav" className="border-t border-border bg-background lg:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {NAV_LINKS.map((l) => (
               <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="rounded-xl px-3 py-3 text-base font-medium text-foreground hover:bg-muted">

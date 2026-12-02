@@ -2,27 +2,12 @@
 
 import { MapPin, ChevronRight } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ScrollReveal } from "@/components/ui/scroll-reveal"
 import { InstagramIcon, LinkedinIcon, WhatsappIcon } from "@/components/ui/social-icons"
-import { useRouter } from "next/navigation"
 
 export function ContactSection() {
-  const router = useRouter()
-
-  // Smooth scroll handler
-  const handleSignUpClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    if (window.location.pathname === '/' || window.location.pathname === '') {
-      const heroSection = document.querySelector('#hero') || document.querySelector('main')
-      if (heroSection) {
-        heroSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }
-    } else {
-      router.push('/#hero')
-    }
-  }
-
   return (
     // This band is intentionally always-dark (brand footer), independent of the site theme.
     <section id="contact" className="relative bg-[#1d1d1f] dark:bg-black py-16 md:py-16 overflow-hidden">
@@ -45,11 +30,13 @@ export function ContactSection() {
             Join people creating a positive change.
           </p>
           <Button
-            onClick={handleSignUpClick}
+            asChild
             className="h-12 md:h-11 px-8 md:px-6 bg-gradient-to-r from-[#ff6b6b] to-[#f59e0b] hover:from-[#ff5252] hover:to-[#e68a00] text-white text-[15px] md:text-[15px] font-bold rounded-full border-0 active:scale-95 transition-all"
           >
-            Get started
-            <ChevronRight className="w-4 h-4 md:w-4 md:h-4 ml-1" />
+            <Link href="/signup">
+              Get started
+              <ChevronRight className="w-4 h-4 md:w-4 md:h-4 ml-1" />
+            </Link>
           </Button>
         </ScrollReveal>
 
@@ -105,8 +92,7 @@ export function ContactSection() {
 
         {/* Bottom row — contact info + legal, no copyright line */}
         <div className="pt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-white/50">
-          <span className="whitespace-nowrap">team@kindly.co.in</span>
-          <span className="whitespace-nowrap">+91 7517018954</span>
+          <a href="mailto:team@kindly.co.in" className="whitespace-nowrap hover:text-white transition-colors">team@kindly.co.in</a>
           <span className="flex items-center gap-1 whitespace-nowrap"><MapPin className="w-3 h-3" /> India</span>
           <span className="text-white/20">•</span>
           <a href="/legal/privacy" className="whitespace-nowrap hover:text-white transition-colors">Privacy Policy</a>

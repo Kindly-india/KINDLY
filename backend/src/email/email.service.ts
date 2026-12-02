@@ -30,23 +30,47 @@ export class EmailService {
     }
   }
 
-  private async send(to: string, subject: string, html: string): Promise<void> {
-    if (!this.resend) return;
+  /** False when RESEND_API_KEY is unset — callers must not record a send that didn't happen. */
+  isConfigured(): boolean {
+    return this.resend !== null;
+  }
+
+  private async send(
+    to: string,
+    subject: string,
+    html: string,
+  ): Promise<boolean> {
+    if (!this.resend) return false;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        await this.resend.emails.send({ from: this.from, to, subject, html });
-        return;
-      } catch (err: any) {
+        const result = await this.resend.emails.send({
+          from: this.from,
+          to,
+          subject,
+          html,
+        });
+        if (result?.error) {
+          const reason =
+            result.error instanceof Error
+              ? result.error.message
+              : 'Resend rejected the email';
+          throw new Error(reason);
+        }
+        return true;
+      } catch (err: unknown) {
         if (attempt === 3) {
+          const message = err instanceof Error ? err.message : String(err);
+          const stack = err instanceof Error ? err.stack : undefined;
           this.logger.error(
-            `Failed to send email to ${to} after 3 attempts: ${err?.message}`,
-            err?.stack,
+            `Failed to send email to ${to} after 3 attempts: ${message}`,
+            stack,
           );
-          return;
+          return false;
         }
         await new Promise((r) => setTimeout(r, 500 * attempt));
       }
     }
+    return false;
   }
 
   // ─── Public send methods ──────────────────────────────────────────────────
@@ -95,15 +119,15 @@ export class EmailService {
     );
   }
 
-  /** Template-ready; trigger via cron job when event is 24 h away. */
+  /** Returns false when Resend is unset or the send failed, so the caller can retry. */
   async sendEventReminder(
     to: string,
     name: string,
     eventTitle: string,
     eventDate: string,
     eventLocation: string,
-  ): Promise<void> {
-    await this.send(
+  ): Promise<boolean> {
+    return this.send(
       to,
       `Reminder: You're volunteering at ${eventTitle} tomorrow`,
       this.eventReminderHtml(name, eventTitle, eventDate, eventLocation),
