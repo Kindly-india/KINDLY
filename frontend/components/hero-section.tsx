@@ -4,51 +4,64 @@ import { ctaPrimary, ctaSecondary } from "@/components/marketing/primitives"
 
 export function HeroSection() {
   return (
-    <section id="hero" className="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden overflow-y-hidden bg-background px-4 py-24 dark:bg-black md:bg-gradient-to-b md:from-orange-50 md:via-white md:to-green-50 md:px-6 dark:md:from-black dark:md:via-black dark:md:to-black">
-      {/* Ambient glow — white fade-to-transparent. Kept in the same stacking
-          context as the content below (the content is `relative`) so the glow
-          doesn't wash the heading out, and not given a negative z-index,
-          which would hide it behind this section's opaque background. */}
+    <section
+      id="hero"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-x-hidden bg-background px-6 pb-28 pt-28 dark:bg-black md:px-8 md:pb-36 md:pt-32"
+    >
+      {/* Soft brand glows. Same stacking trick as before: the copy is
+          `relative`, so it paints above these absolute washes. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[380px] w-[700px] max-w-[200vw] -translate-x-1/2 bg-gradient-to-b from-white/70 to-transparent blur-3xl dark:from-white/25"
+        className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[720px] max-w-[200vw] -translate-x-1/2 bg-gradient-to-b from-white/70 to-transparent blur-3xl dark:from-white/20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-[320px] w-[420px] rounded-full bg-[#e85d3b]/10 blur-3xl dark:bg-[#e85d3b]/20"
+        className="pointer-events-none absolute right-[-8%] bottom-[8%] h-[340px] w-[420px] rounded-full bg-[#e85d3b]/10 blur-3xl dark:bg-[#e85d3b]/25"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-24 left-0 h-[280px] w-[360px] rounded-full bg-[#0066cc]/10 blur-3xl dark:bg-[#0066cc]/15"
+        className="pointer-events-none absolute bottom-[18%] left-[-10%] h-[300px] w-[380px] rounded-full bg-[#0066cc]/10 blur-3xl dark:bg-[#0066cc]/20"
       />
 
-      <div className="relative flex max-w-3xl flex-col items-center text-center">
-        <div className="mb-6 md:mb-8">
-          <Image src="/logoblack.png" alt="Kindly" width={80} height={80} className="h-16 w-16 dark:invert md:h-20 md:w-20" priority />
-        </div>
+      <div className="relative flex w-full max-w-4xl flex-col items-center text-center">
+        <Image
+          src="/logoblack.png"
+          alt="Kindly"
+          width={80}
+          height={80}
+          priority
+          className="hero-rise mb-12 h-14 w-14 dark:invert md:mb-16 md:h-16 md:w-16"
+        />
 
-        <h1 className="text-[34px] font-bold leading-[1.1] tracking-tight text-foreground dark:text-white md:text-6xl">
-          Volunteer with people,{" "}
-          <span className="text-[#e85d3b]">not just for causes.</span>
+        <h1 className="hero-rise text-[clamp(2rem,8.4vw,5.25rem)] leading-[1.02] tracking-[-0.045em] text-foreground dark:text-white" style={{ animationDelay: "80ms" }}>
+          <span className="block whitespace-nowrap">Make a difference.</span>
+          <span className="block whitespace-nowrap text-[#e85d3b]">Start today.</span>
         </h1>
 
-        <p className="mt-4 max-w-xl text-base font-medium text-muted-foreground dark:text-neutral-400 md:mt-6 md:text-xl">
-          Find events near you. Show up. Make friends. Make a difference.
+        <p
+          className="hero-rise mt-8 max-w-2xl text-[17px] leading-relaxed font-medium text-muted-foreground sm:text-xl md:mt-10 dark:text-neutral-400"
+          style={{ animationDelay: "160ms" }}
+        >
+          People across India, showing up for their communities.
         </p>
 
-        <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+        <div
+          className="hero-rise mt-10 flex w-full max-w-xs flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:justify-center md:mt-12"
+          style={{ animationDelay: "240ms" }}
+        >
           <Link href="/events" className={ctaPrimary}>
             Browse events
           </Link>
           <Link href="/signup" className={ctaSecondary}>
             Sign up
           </Link>
-          <Link href="/login" className={ctaSecondary}>
-            Log in
-          </Link>
         </div>
 
-        <Link href="/org-signup" className="mt-5 text-sm font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+        <Link
+          href="/org-signup"
+          className="hero-rise mt-8 text-sm font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          style={{ animationDelay: "320ms" }}
+        >
           New organisation? Apply here
         </Link>
       </div>
