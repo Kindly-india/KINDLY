@@ -96,7 +96,7 @@ export function ImpactSection() {
               {/* Stat Number: text-3xl (30px) so it's readable on small screens */}
               <div className="text-3xl md:text-[56px] font-semibold text-foreground dark:text-white tracking-tight leading-none mb-1 md:mb-2 min-h-[1em]">
                 {loading ? (
-                  <span className="animate-pulse opacity-50 text-muted-foreground">0</span>
+                  <span className="inline-block min-w-[2ch] animate-pulse rounded bg-muted-foreground/25 text-transparent select-none" aria-hidden>0</span>
                 ) : (
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 )}

@@ -587,9 +587,19 @@ const FilterContent = () => (
                     <div className="p-2 sm:p-4 md:p-6">
 
                         {loading ? (
-                            <div className="text-center py-12">
-                                <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#ff6b6b] mb-4" />
-                                <p className="text-sm text-muted-foreground">Loading events...</p>
+                            <div>
+                                <p className="text-sm text-muted-foreground text-center py-4">Loading events...</p>
+                                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 md:gap-5" aria-hidden>
+                                    {[1, 2, 3].map((i) => (
+                                        <div key={i} className="flex flex-row md:flex-col rounded-2xl md:rounded-3xl overflow-hidden border border-black/5 dark:border-white/5">
+                                            <div className="shrink-0 w-[100px] md:w-full aspect-square md:aspect-[4/3] bg-muted animate-pulse" />
+                                            <div className="p-3 md:p-4 flex-1 space-y-2">
+                                                <div className="h-3.5 bg-muted rounded-full w-3/4 animate-pulse" />
+                                                <div className="h-3 bg-muted rounded-full w-1/2 animate-pulse" />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         ) : error ? (
                             <div className="text-center py-12">
@@ -643,7 +653,7 @@ const FilterContent = () => (
                                                 <Link
                                                     key={event.id}
                                                     href={`/events/${event.id}`}
-                                                    className="group flex flex-row md:flex-col h-auto md:h-full bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden shadow-sm dark:shadow-2xl dark:shadow-black/50 hover:shadow-xl border border-black/5 dark:border-white/5 active:scale-[0.98] hover:-translate-y-0.5 transition-all duration-300 ease-out"
+                                                    className="group flex flex-row md:flex-col h-auto md:h-full bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden shadow-sm dark:shadow-2xl dark:shadow-black/50 hover:shadow-xl border border-black/5 dark:border-white/5 active:scale-[0.98] hover:-translate-y-0.5 transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                                                 >
                                                     {/* IMAGE — thumbnail on mobile, hero on desktop */}
                                                     <div className="relative shrink-0 w-[100px] md:w-full aspect-square md:aspect-[4/3] bg-muted">

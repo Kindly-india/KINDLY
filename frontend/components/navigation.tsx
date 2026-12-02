@@ -59,7 +59,7 @@ export function Navigation() {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-[15px] font-medium text-foreground hover:text-[#0066cc] transition-colors"
+                className="relative text-[15px] font-medium text-foreground hover:text-[#0066cc] transition-colors after:absolute after:-inset-x-2 after:-inset-y-3 motion-safe:active:opacity-80"
               >
                 {item.label}
               </button>

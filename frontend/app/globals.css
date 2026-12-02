@@ -30,6 +30,18 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
+/* Keyboard focus only. Mouse and touch do not show this, so the resting design is unchanged. */
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid #e85d3b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button):active {
+    opacity: 0.92;
+  }
+}
+
 /* Apple-inspired LIGHT theme */
 :root {
   --card: oklch(1 0 0);
