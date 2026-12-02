@@ -1,7 +1,11 @@
-import { redirect } from "next/navigation"
+import type { Metadata } from "next"
+import { AuthPage } from "@/components/auth-page"
 
-// The dedicated login page was retired — the unified AuthCard on the
-// landing page now handles both sign-in and sign-up in one place.
+export const metadata: Metadata = {
+  title: "Log in",
+  description: "Sign in to KINDLY with email, Google, or a passkey.",
+}
+
 export default function Login() {
-  redirect("/")
+  return <AuthPage />
 }

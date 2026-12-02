@@ -59,6 +59,9 @@ export function NavbarManager() {
     pathname.startsWith("/how-it-works") ||
     pathname.startsWith("/for-") ||
     pathname.startsWith("/legal") ||
+    // Event pages pick their own header (marketing, or the role nav when signed in).
+    pathname === "/events" ||
+    pathname.startsWith("/events/") ||
     pathname.startsWith("/auth") ||
     pathname === "/onboarding" ||
     pathname === "/org-signup" ||

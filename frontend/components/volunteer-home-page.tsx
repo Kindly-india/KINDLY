@@ -576,7 +576,7 @@ export function VolunteerHomePage() {
             Ready to make a difference?
           </h2>
           <p className="text-[13px] md:text-[15px] text-muted-foreground dark:text-neutral-400 mt-2">
-            Join thousands of volunteers creating positive change.
+            A community of a few hundred volunteers, creating positive change.
           </p>
         </ScrollReveal>
       </section>
@@ -640,8 +640,7 @@ export function VolunteerHomePage() {
           </div>
 
           <div className="border-t border-white/10 mt-6 pt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12px] text-neutral-500">
-            <span className="whitespace-nowrap">team@kindly.co.in</span>
-            <span className="whitespace-nowrap">+91 7517018954</span>
+            <a href="mailto:team@kindly.co.in" className="whitespace-nowrap hover:text-white transition-colors">team@kindly.co.in</a>
             <span className="flex items-center gap-1 whitespace-nowrap"><MapPin className="w-3 h-3" /> India</span>
           </div>
         </div>

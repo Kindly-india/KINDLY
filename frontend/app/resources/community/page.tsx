@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Instagram, MessageCircle, Heart, Shield, Users, ChevronDown, ExternalLink, ArrowLeft } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { Instagram, MessageCircle, Heart, Shield, Users, ChevronDown, ExternalLink } from "lucide-react"
+import { MarketingShell } from "@/components/marketing/shell"
 
 const conductSections = [
   {
@@ -45,19 +45,13 @@ const conductSections = [
 
 export default function CommunityPage() {
   const [openSection, setOpenSection] = useState<number | null>(null)
-  const router = useRouter()
 
   return (
+    <MarketingShell>
     <div className="bg-background min-h-screen">
       {/* Hero */}
-      <section className="pt-32 pb-20 px-6 text-center bg-gradient-to-b from-pink-50/50 dark:from-pink-50/10 to-white dark:to-background">
+      <section className="pt-16 pb-20 px-6 text-center bg-gradient-to-b from-pink-50/50 dark:from-pink-50/10 to-white dark:to-background">
         <div className="max-w-3xl mx-auto">
-          <div className="flex justify-start mb-6">
-            <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-              <ArrowLeft className="w-4 h-4" />
-              Back
-            </button>
-          </div>
           <div className="w-14 h-14 bg-pink-100 dark:bg-pink-500/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <Heart className="w-7 h-7 text-pink-600" />
           </div>
@@ -195,7 +189,7 @@ export default function CommunityPage() {
       <section className="py-24 px-6 text-center">
         <div className="max-w-2xl mx-auto">
           <h2 className="text-4xl font-bold text-foreground mb-4">Be part of something real.</h2>
-          <p className="text-muted-foreground mb-8 text-lg">Join thousands of volunteers building a kinder India — one event at a time.</p>
+          <p className="text-muted-foreground mb-8 text-lg">Join a growing community building a kinder India — one event at a time.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="/signup"
@@ -216,5 +210,6 @@ export default function CommunityPage() {
         </div>
       </section>
     </div>
+    </MarketingShell>
   )
 }

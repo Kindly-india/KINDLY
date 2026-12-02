@@ -1,10 +1,11 @@
-"use client"
+import { MarketingShell } from "@/components/marketing/shell"
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-background min-h-screen pb-24">
+    <MarketingShell>
+    <div className="bg-background min-h-screen pb-16">
       {/* Header */}
-      <section className="pt-32 pb-16 px-6 text-center bg-muted">
+      <section className="pt-16 pb-16 px-6 text-center bg-muted">
         <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4 tracking-tight">
           Privacy Policy
         </h1>
@@ -54,5 +55,6 @@ export default function PrivacyPage() {
         </div>
       </section>
     </div>
+    </MarketingShell>
   )
 }

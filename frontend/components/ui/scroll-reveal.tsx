@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 
 interface ScrollRevealProps {
   children: ReactNode
@@ -14,8 +14,13 @@ interface ScrollRevealProps {
  * Fades a section/card in and lifts it slightly (y: 20 -> 0) as it enters
  * the viewport. Reusable across page-level sections and Bento cells —
  * `viewport: { once: true }` so it doesn't replay on every scroll pass.
+ * Reduced-motion users get the content in place, with no fade.
  */
 export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealProps) {
+  const reduce = useReducedMotion()
+  if (reduce) {
+    return <div className={className}>{children}</div>
+  }
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}

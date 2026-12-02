@@ -53,7 +53,7 @@ export function SampleNote({ className }: { className?: string }) {
   return <p className={cn("text-xs text-muted-foreground", className)}>Illustrative sample data</p>
 }
 
-const CTA_BASE = "inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+const CTA_BASE = "press inline-flex h-12 min-h-11 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold"
 export const ctaPrimary = `${CTA_BASE} bg-gradient-to-r from-[#ff6b6b] to-[#f59e0b] text-white shadow-sm hover:opacity-90 focus-visible:ring-[#ff6b6b]`
 export const ctaSecondary = `${CTA_BASE} border border-border bg-card text-foreground hover:bg-muted focus-visible:ring-foreground/40`
 export const ctaOnDark = `${CTA_BASE} border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white/70 focus-visible:ring-offset-transparent`

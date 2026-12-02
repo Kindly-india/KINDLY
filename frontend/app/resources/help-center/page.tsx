@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Search, ChevronDown, Mail, MessageCircle, Users, Settings, ShieldCheck, Award, ArrowLeft } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { Search, ChevronDown, Mail, MessageCircle, Users, Settings, ShieldCheck, Award } from "lucide-react"
+import { MarketingShell } from "@/components/marketing/shell"
 
 type Category = "getting-started" | "volunteers" | "organisations" | "certificates" | "account" | "technical"
 
@@ -66,7 +66,6 @@ const faqs: FAQItem[] = [
 ]
 
 export default function HelpCenterPage() {
-  const router = useRouter()
   const [searchQuery, setSearchQuery] = useState("")
   const [activeCategory, setActiveCategory] = useState<Category | "all">("all")
   const [openItem, setOpenItem] = useState<string | null>(null)
@@ -78,15 +77,10 @@ export default function HelpCenterPage() {
   })
 
   return (
+    <MarketingShell>
     <div className="bg-background min-h-screen">
       {/* Header + Search */}
-      <div className="bg-[#1d1d1f] dark:bg-[#0a0a0c] pt-32 pb-16 px-6 text-center">
-        <div className="max-w-xl mx-auto flex justify-start mb-6">
-          <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-white transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </button>
-        </div>
+      <div className="bg-[#1d1d1f] dark:bg-[#0a0a0c] pt-12 pb-16 px-6 text-center">
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">How can we help?</h1>
         <p className="text-muted-foreground mb-8 text-lg">Search our help articles or browse by category.</p>
         <div className="max-w-xl mx-auto relative">
@@ -198,5 +192,6 @@ export default function HelpCenterPage() {
         </div>
       </div>
     </div>
+    </MarketingShell>
   )
 }
