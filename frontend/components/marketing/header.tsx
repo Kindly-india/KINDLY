@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -14,6 +14,8 @@ export function MarketingHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -23,8 +25,45 @@ export function MarketingHeader() {
   }, [])
   useEffect(() => setOpen(false), [pathname])
 
+  useEffect(() => {
+    if (!open) return
+    const header = headerRef.current
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const items = () =>
+      Array.from(header?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []).filter(
+        (el) => el.getClientRects().length > 0,
+      )
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault()
+        setOpen(false)
+        menuButtonRef.current?.focus()
+        return
+      }
+      if (event.key !== "Tab") return
+      const list = items()
+      if (list.length === 0) return
+      const first = list[0]
+      const last = list[list.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener("keydown", onKey)
+    header?.querySelector<HTMLElement>("#mobile-nav a")?.focus()
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [open])
+
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300", scrolled || open ? "border-border bg-background/85 backdrop-blur-xl" : "border-transparent bg-transparent")}>
+    <header ref={headerRef} className={cn("fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300", scrolled || open ? "border-border bg-background/85 backdrop-blur-xl" : "border-transparent bg-transparent")}>
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link href="/" aria-label="KINDLY home" className="shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40">
           <Image src="/logo.png" alt="KINDLY" width={1882} height={440} priority className="h-6 w-auto dark:hidden" />
@@ -53,6 +92,7 @@ export function MarketingHeader() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
