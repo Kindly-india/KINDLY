@@ -281,7 +281,7 @@ export default function EventDetailsPage() {
               {/* OVERLAY NAVIGATION */}
               <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-20">
                 <Link href="/events">
-                  <button className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-xl hover:bg-white/20 hover:scale-105 active:scale-95 transition-all">
+                  <button className="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-xl hover:bg-white/20 hover:scale-105 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100">
                     <ArrowLeft className="w-5 h-5 text-white" />
                   </button>
                 </Link>
@@ -289,7 +289,7 @@ export default function EventDetailsPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={handleShare}
-                    className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-xl hover:bg-white/20 hover:scale-105 active:scale-95 transition-all"
+                    className="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-xl hover:bg-white/20 hover:scale-105 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
                   >
                     {copied
                       ? <Check className="w-5 h-5 text-emerald-400" />
@@ -297,7 +297,7 @@ export default function EventDetailsPage() {
                   </button>
                   <button
                     onClick={() => setIsSaved(!isSaved)}
-                    className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-xl hover:bg-white/20 hover:scale-105 transition-all"
+                    className="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 flex items-center justify-center shadow-xl hover:bg-white/20 hover:scale-105 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
                   >
                     <Heart
                       className={`w-5 h-5 transition-colors ${isSaved ? "fill-red-500 text-red-500" : "text-white"}`}
@@ -559,7 +559,7 @@ export default function EventDetailsPage() {
                 onClick={openConfirmModal}
                 disabled={isRegistering || !canRegister}
                 className={cn(
-                  "w-full h-14 font-black rounded-2xl text-lg shadow-2xl transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 duration-300 ease-out",
+                  "w-full h-14 font-black rounded-2xl text-lg shadow-2xl transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 duration-300 ease-out motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
                   isRegistered
                     ? "bg-emerald-500 hover:bg-emerald-600 text-white dark:bg-emerald-500 dark:hover:bg-emerald-600 dark:text-white shadow-emerald-500/20"
                     : "bg-[#ff6b6b] hover:bg-[#ee5a5a] text-white dark:bg-[#ff6b6b] dark:hover:bg-[#ee5a5a] dark:text-white shadow-[#ff6b6b]/30"
@@ -735,7 +735,7 @@ export default function EventDetailsPage() {
             onClick={openConfirmModal}
             disabled={isRegistering || !canRegister}
             className={cn(
-              "h-14 px-8 font-black rounded-2xl text-sm shadow-xl transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 duration-300 ease-out",
+              "h-14 px-8 font-black rounded-2xl text-sm shadow-xl transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 duration-300 ease-out motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100",
               isRegistered
                 ? "bg-emerald-500 text-white dark:bg-emerald-500 dark:text-white"
                 : "bg-[#ff6b6b] text-white dark:bg-[#ff6b6b] dark:text-white"

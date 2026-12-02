@@ -46,7 +46,7 @@ export function ContactSection() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <Image src="/logowhite.png" alt="KINDLY" width={188} height={44} className="h-5 w-auto self-start shrink-0" />
 
-            <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
+            <nav className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded-lg [&_a]:px-2">
               <a href="/how-it-works" className="text-white/60 hover:text-white transition-colors">How it Works</a>
               <a href="/for-volunteers" className="text-white/60 hover:text-white transition-colors">For Volunteers</a>
               <a href="/for-organisations" className="text-white/60 hover:text-white transition-colors">For Organisations</a>
@@ -58,7 +58,7 @@ export function ContactSection() {
               <a href="/resources/community" className="text-white/60 hover:text-white transition-colors">Community</a>
             </nav>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 [&_a]:inline-flex [&_a]:h-11 [&_a]:w-11 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-full">
               <a
                 href="https://www.instagram.com/kindly.india"
                 target="_blank"
@@ -91,7 +91,7 @@ export function ContactSection() {
         </ScrollReveal>
 
         {/* Bottom row — contact info + legal, no copyright line */}
-        <div className="pt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-white/50">
+        <div className="pt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-white/50 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded-lg [&_a]:px-2">
           <a href="mailto:team@kindly.co.in" className="whitespace-nowrap hover:text-white transition-colors">team@kindly.co.in</a>
           <span className="flex items-center gap-1 whitespace-nowrap"><MapPin className="w-3 h-3" /> India</span>
           <span className="text-white/20">•</span>

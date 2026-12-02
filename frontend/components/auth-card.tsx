@@ -389,6 +389,7 @@ export function AuthCard() {
         <form onSubmit={handleVerify} className="space-y-3">
           <Input
             id="code"
+            autoFocus
             inputMode="numeric"
             maxLength={6}
             placeholder="000000"
@@ -450,12 +451,16 @@ export function AuthCard() {
               id="identifier"
               name="identifier"
               type="email"
+              inputMode="email"
+              autoComplete="email"
+              autoFocus
               placeholder="name@example.com"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               required
+              aria-invalid={identifier.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)}
               // CRITICAL: text-[16px] required for mobile iOS zoom fix!
-              className={`${FIELD_H} bg-muted border-0 rounded-xl text-[16px] text-foreground placeholder:text-muted-foreground px-4`}
+              className={`${FIELD_H} bg-muted border-0 rounded-xl text-[16px] text-foreground placeholder:text-muted-foreground px-4 aria-invalid:ring-2 aria-invalid:ring-[#e85d3b]`}
             />
           </div>
 

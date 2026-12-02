@@ -13,7 +13,7 @@ export function MarketingFooter() {
             <Image src="/logowhite.png" alt="KINDLY" width={1882} height={440} className="h-6 w-auto" />
             <p className="mt-5 max-w-xs text-lg font-semibold leading-snug text-white">Volunteering, with an <span className="text-[#ff8a80]">identity.</span></p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/60">Verified identity for organisations. Authentic proof for volunteers. A reason to keep showing up.</p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white">
               <Mail className="h-4 w-4" aria-hidden />
               {CONTACT_EMAIL}
             </a>
@@ -25,7 +25,7 @@ export function MarketingFooter() {
                 <ul className="mt-4 space-y-3">
                   {links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="text-sm text-white/75 transition-colors hover:text-white">{l.label}</Link>
+                      <Link href={l.href} className="inline-flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-white">{l.label}</Link>
                     </li>
                   ))}
                 </ul>

@@ -478,7 +478,7 @@ const FilterContent = () => (
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search by title, location, or description..."
-                                className="w-full h-11 md:h-12 pl-11 md:pl-12 pr-10 py-3 bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-full text-[14px] md:text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#ff6b6b]/20 focus:border-[#ff6b6b]/30 transition-all shadow-sm"
+                                className="w-full h-11 md:h-12 pl-10 md:pl-12 pr-10 py-3 bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-full text-[13px] md:text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#ff6b6b]/20 focus:border-[#ff6b6b]/30 transition-all shadow-sm"
                             />
                             {searchQuery ? (
                                 <button onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -587,9 +587,20 @@ const FilterContent = () => (
                     <div className="p-2 sm:p-4 md:p-6">
 
                         {loading ? (
-                            <div className="text-center py-12">
-                                <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#ff6b6b] mb-4" />
-                                <p className="text-sm text-muted-foreground">Loading events...</p>
+                            <div>
+                                <p className="sr-only">Loading events...</p>
+                                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 md:gap-5" aria-hidden>
+                                    {[1, 2, 3, 4, 5, 6].map((i) => (
+                                        <div key={i} className="flex flex-row md:flex-col bg-white/70 dark:bg-neutral-900/40 rounded-2xl md:rounded-3xl overflow-hidden border border-black/5 dark:border-white/5 animate-pulse">
+                                            <div className="shrink-0 w-[100px] md:w-full aspect-square md:aspect-[4/3] bg-muted" />
+                                            <div className="p-3 md:p-4 flex-1 space-y-2">
+                                                <div className="h-3.5 bg-muted rounded-full w-3/4" />
+                                                <div className="h-3 bg-muted rounded-full w-1/2" />
+                                                <div className="h-3 bg-muted rounded-full w-1/3" />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         ) : error ? (
                             <div className="text-center py-12">
@@ -625,7 +636,7 @@ const FilterContent = () => (
                                     <ScrollReveal className="text-center py-12">
                                         <Calendar className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
                                         <p className="text-sm text-muted-foreground">No events match your filters</p>
-                                        <button onClick={clearAllFilters} className="mt-2 text-sm text-[#ff6b6b] hover:underline">
+                                        <button onClick={clearAllFilters} className="mt-2 inline-flex min-h-11 items-center text-sm text-[#ff6b6b] hover:underline">
                                             Clear filters
                                         </button>
                                     </ScrollReveal>
@@ -643,7 +654,7 @@ const FilterContent = () => (
                                                 <Link
                                                     key={event.id}
                                                     href={`/events/${event.id}`}
-                                                    className="group flex flex-row md:flex-col h-auto md:h-full bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden shadow-sm dark:shadow-2xl dark:shadow-black/50 hover:shadow-xl border border-black/5 dark:border-white/5 active:scale-[0.98] hover:-translate-y-0.5 transition-all duration-300 ease-out"
+                                                    className="group flex flex-row md:flex-col h-auto md:h-full bg-white/70 dark:bg-neutral-900/40 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden shadow-sm dark:shadow-2xl dark:shadow-black/50 hover:shadow-xl border border-black/5 dark:border-white/5 active:scale-[0.98] hover:-translate-y-0.5 transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                                                 >
                                                     {/* IMAGE — thumbnail on mobile, hero on desktop */}
                                                     <div className="relative shrink-0 w-[100px] md:w-full aspect-square md:aspect-[4/3] bg-muted">
@@ -652,7 +663,7 @@ const FilterContent = () => (
                                                                 <img
                                                                     src={event.cover_image_url}
                                                                     alt={event.title}
-                                                                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                                                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                                                 />
                                                             ) : (
                                                                 <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-muted to-muted flex items-center justify-center">

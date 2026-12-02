@@ -19,7 +19,7 @@ const inter = Inter({
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.kindly.co.in'
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`
 const DEFAULT_TITLE = 'KINDLY — Make a difference. Start today.'
-const DEFAULT_DESCRIPTION = 'People across India, showing up for their communities.'
+const DEFAULT_DESCRIPTION = 'Find events near you. Show up. Make friends. Make a difference.'
 
 export const metadata: Metadata = {
   title: {
