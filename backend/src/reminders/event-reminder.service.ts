@@ -2,7 +2,11 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { EmailService } from '../email/email.service';
 import { SupabaseService } from '../supabase/supabase.service';
-import { eventStartInstant, isInReminderWindow } from './event-reminder.util';
+import {
+  eventStartInstant,
+  isInReminderWindow,
+  isMissingReminderColumn,
+} from './event-reminder.util';
 
 type DueEvent = {
   id: string;
@@ -31,6 +35,8 @@ type DueRegistration = {
 @Injectable()
 export class EventReminderService {
   private readonly logger = new Logger(EventReminderService.name);
+  private warnedResend = false;
+  private warnedSchema = false;
 
   constructor(
     private readonly supabaseService: SupabaseService,
@@ -58,9 +64,12 @@ export class EventReminderService {
       process.env.EVENT_REMINDERS_ENABLED === 'true';
     if (!enabled) return false;
     if (!this.emailService.isConfigured()) {
-      this.logger.warn(
-        'Event reminders skipped — RESEND_API_KEY is not set, so nothing was marked sent',
-      );
+      if (!this.warnedResend) {
+        this.warnedResend = true;
+        this.logger.warn(
+          'Event reminders skipped — RESEND_API_KEY is not set, so nothing was marked sent',
+        );
+      }
       return false;
     }
     return true;
@@ -98,7 +107,20 @@ export class EventReminderService {
       .eq('status', 'registered')
       .is('reminder_sent_at', null);
 
-    if (regsError) throw regsError;
+    if (regsError) {
+      // No migration yet: do nothing. Sending without the claim column could
+      // email the same volunteer every hour.
+      if (isMissingReminderColumn(regsError)) {
+        if (!this.warnedSchema) {
+          this.warnedSchema = true;
+          this.logger.warn(
+            'Event reminders skipped — apply backend/migrations/event_reminder_sent_at.sql before they can send',
+          );
+        }
+        return 0;
+      }
+      throw regsError;
+    }
 
     let sent = 0;
     for (const reg of (regs ?? []) as unknown as DueRegistration[]) {
@@ -143,7 +165,10 @@ export class EventReminderService {
       .is('reminder_sent_at', null)
       .select('id');
 
-    if (claimError) throw claimError;
+    if (claimError) {
+      if (isMissingReminderColumn(claimError)) return false;
+      throw claimError;
+    }
     if (!claimed?.length) return false;
 
     const eventDate = event.event_date

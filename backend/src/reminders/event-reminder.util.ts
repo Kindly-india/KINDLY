@@ -32,3 +32,16 @@ export function isInReminderWindow(start: Date, now: Date): boolean {
   const hoursUntil = (start.getTime() - now.getTime()) / 3_600_000;
   return hoursUntil >= 20 && hoursUntil <= 28;
 }
+
+/** PostgREST / Postgres signals that reminder_sent_at has not been migrated yet. */
+export function isMissingReminderColumn(
+  error: { message?: string; code?: string } | null | undefined,
+): boolean {
+  if (!error) return false;
+  const blob = `${error.code ?? ''} ${error.message ?? ''}`.toLowerCase();
+  return (
+    blob.includes('reminder_sent_at') ||
+    blob.includes('42703') ||
+    blob.includes('pgrst204')
+  );
+}

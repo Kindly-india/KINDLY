@@ -64,6 +64,7 @@ export async function getImpactStats(): Promise<ImpactStats> {
       },
       body: "{}",
       next: { revalidate: 300 },
+      signal: AbortSignal.timeout(2500),
     })
     if (!res.ok) return SNAPSHOT_IMPACT
     return parseImpactStats(await res.json()) ?? SNAPSHOT_IMPACT
