@@ -1,0 +1,61 @@
+name: Nightly database backup
+
+# Stores a compressed, encrypted pg_dump of the database named by the
+# SUPABASE_DB_URL secret. The workflow does nothing if that secret is absent,
+# so a fork or a repo without the secret does not fail the schedule.
+#
+# This does not restore, migrate, or write to the database. pg_dump is read-only.
+on:
+  schedule:
+    # 20:00 UTC = 01:30 IST
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secrets
+        id: check
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL is not set. Skipping backup."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "BACKUP_PASSPHRASE is not set. Refusing to store an unencrypted dump."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Install PostgreSQL client
+        if: steps.check.outputs.skip != 'true'
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Dump, compress, and encrypt
+        if: steps.check.outputs.skip != 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          mkdir -p backups
+          pg_dump --no-owner --no-acl --format=custom "$SUPABASE_DB_URL" \
+            | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:BACKUP_PASSPHRASE \
+            > "backups/kindly-${stamp}.dump.enc"
+          ls -lh "backups/kindly-${stamp}.dump.enc"
+
+      - name: Upload private artifact
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kindly-db-backup-${{ github.run_id }}
+          path: backups/*.dump.enc
+          retention-days: 14
+          if-no-files-found: error
