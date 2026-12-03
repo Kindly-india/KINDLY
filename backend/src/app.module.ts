@@ -10,6 +10,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
 import { CertificateModule } from './certificate/certificate.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { EmailModule } from './email/email.module';
+import { RemindersModule } from './reminders/reminders.module';
 import { VolunteerContactModule } from './volunteer-contact/volunteer-contact.module';
 import { PostsModule } from './posts/posts.module';
 import { PaymentsModule } from './payments/payments.module';
@@ -36,6 +37,7 @@ import { AppService } from './app.service';
     CertificateModule,
     NotificationsModule,
     EmailModule,
+    RemindersModule,
     VolunteerContactModule,
     PostsModule,
     PaymentsModule,
