@@ -131,6 +131,22 @@ export class OrganizationService {
     return data?.signedUrl ?? null;
   }
 
+  // org-signatures is being made private (see security_hardening_staging.sql).
+  // Certificate PDFs do not fetch this file; they only check the column is set.
+  // Readers that display the image need a signed URL. Works before the bucket
+  // is private as well.
+  private async signOrgSignature(
+    client: any,
+    stored: string | null,
+  ): Promise<string | null> {
+    if (!stored) return null;
+    const path = storagePathFromStored(stored, 'org-signatures');
+    const { data } = await client.storage
+      .from('org-signatures')
+      .createSignedUrl(path, 60 * 60);
+    return data?.signedUrl ?? stored;
+  }
+
   // All organizations awaiting review, oldest first, with the fields an admin
   // needs to decide. KYC document links are returned as fresh signed URLs
   // (the bucket is private). Admin-only via AdminGuard; uses the service-role
@@ -347,6 +363,7 @@ export class OrganizationService {
         registration_certificate_url: registrationCertificateUrl,
         pan_card_url: panCardUrl,
         proof_document_url: proofDocumentUrl,
+        signature_url: await this.signOrgSignature(client, profile.signature_url),
       },
     };
   }
@@ -549,6 +566,13 @@ export class OrganizationService {
       if (attendees > 0) {
         totalHours += eventHours(ev.start_time, ev.end_time) * attendees;
       }
+    }
+
+    if (isOwner && profile.signature_url) {
+      profile.signature_url = await this.signOrgSignature(
+        client,
+        profile.signature_url,
+      );
     }
 
     return {
