@@ -13,6 +13,10 @@ import { AdminCreateEventDto } from './dto/admin-create-event.dto';
 import { validateImageFile } from '../common/file-validation.util';
 import { removeFromStorage } from '../common/storage.util';
 import { eventHours, MAX_OVERNIGHT_HOURS } from '../common/hours.util';
+import {
+  lookupVolunteerAge,
+  registrationBlockedByMinimumAge,
+} from '../common/minimum-age.util';
 
 const GEOLOCK_RADIUS_METERS = 200;
 
@@ -1606,7 +1610,9 @@ export class EventService {
         'Registration deadline must be before event start time',
       );
     }
-    if (registrationDeadline > new Date(eventDateTime.getTime() - 60 * 60 * 1000)) {
+    if (
+      registrationDeadline > new Date(eventDateTime.getTime() - 60 * 60 * 1000)
+    ) {
       throw new BadRequestException(
         'Registration deadline must be at least 1 hour before event start',
       );
@@ -1768,9 +1774,21 @@ export class EventService {
     // registration route from being used to skip payment.
     const { data: eventForPriceCheck } = await supabase
       .from('events')
-      .select('ticket_price')
+      .select('ticket_price, minimum_age')
       .eq('id', eventId)
       .maybeSingle();
+
+    if (
+      eventForPriceCheck?.minimum_age &&
+      registrationBlockedByMinimumAge(
+        eventForPriceCheck.minimum_age,
+        await lookupVolunteerAge(supabase, { userId }),
+      )
+    ) {
+      throw new BadRequestException(
+        'You do not meet the minimum age for this event',
+      );
+    }
 
     if (
       eventForPriceCheck?.ticket_price &&

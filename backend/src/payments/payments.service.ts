@@ -11,6 +11,10 @@ import { SupabaseService } from '../supabase/supabase.service';
 import { RazorpayService } from './razorpay.service';
 import { VerifyPaymentDto } from './dto/verify-payment.dto';
 import { AuditService } from '../audit/audit.service';
+import {
+  lookupVolunteerAge,
+  registrationBlockedByMinimumAge,
+} from '../common/minimum-age.util';
 
 @Injectable()
 export class PaymentsService {
@@ -39,7 +43,7 @@ export class PaymentsService {
     const { data: event, error: eventError } = await supabase
       .from('events')
       .select(
-        'id, ticket_price, registration_deadline, total_slots, registered_count, status',
+        'id, ticket_price, registration_deadline, total_slots, registered_count, status, minimum_age',
       )
       .eq('id', eventId)
       .maybeSingle();
@@ -51,6 +55,17 @@ export class PaymentsService {
     }
     if (event.status !== 'published') {
       throw new BadRequestException('This event is not open for registration');
+    }
+    if (
+      event.minimum_age &&
+      registrationBlockedByMinimumAge(
+        event.minimum_age,
+        await lookupVolunteerAge(supabase, { userId }),
+      )
+    ) {
+      throw new BadRequestException(
+        'You do not meet the minimum age for this event',
+      );
     }
     if (
       event.registration_deadline &&
