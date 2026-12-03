@@ -2095,13 +2095,16 @@ export class EventService {
     if (uploadError)
       throw new BadRequestException('Failed to upload signature');
 
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from('org-signatures').getPublicUrl(filePath);
+    // Store the object path. removeFromStorage accepts a path or a legacy
+    // public URL. The response is a signed URL so the image still loads
+    // after the org-signatures bucket is made private.
+    const { data: signed } = await supabase.storage
+      .from('org-signatures')
+      .createSignedUrl(filePath, 60 * 60);
 
     const { error: dbError } = await supabase
       .from('organization_profiles')
-      .update({ signature_url: publicUrl })
+      .update({ signature_url: filePath })
       .eq('id', orgProfile.id);
 
     if (dbError) throw dbError;
@@ -2113,7 +2116,7 @@ export class EventService {
 
     return {
       message: 'Signature uploaded successfully',
-      signatureUrl: publicUrl,
+      signatureUrl: signed?.signedUrl ?? filePath,
     };
   }
 
