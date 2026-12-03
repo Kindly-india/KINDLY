@@ -42,3 +42,93 @@ jobs:
       # excludes test/*.spec.ts, which need Jest's ambient types wired in
       # separately (root tsconfig.json doesn't include them yet).
       - run: npx tsc --noEmit -p tsconfig.build.json
+
+  frontend-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      # Pre-existing eslint errors across the app. Non-blocking so this
+      # does not turn a green typecheck into a failed pull request.
+      - run: npm run lint
+        continue-on-error: true
+
+  backend-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      # `npm run lint` passes --fix, which would rewrite the checkout.
+      # Report only. Pre-existing violations are non-blocking.
+      - run: npx eslint "{src,apps,libs,test}/**/*.ts"
+        continue-on-error: true
+
+  backend-unit-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      # Several existing specs fail to boot (missing providers, ESM uuid).
+      # Non-blocking until those are fixed. The frontend has no unit-test script.
+      - run: npm test -- --passWithNoTests
+        continue-on-error: true
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      # Placeholder values so `createClient` can load during `next build`.
+      # They are not real credentials and are not used against production.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+          NEXT_PUBLIC_API_URL: http://localhost:3001
+
+  backend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run build
